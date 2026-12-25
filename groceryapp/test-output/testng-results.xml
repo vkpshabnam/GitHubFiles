@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-23T20:54:03 EST" name="Suite" finished-at="2026-12-23T20:54:14 EST" duration-ms="10444">
+    <groups>
+    </groups>
+    <test started-at="2026-12-23T20:54:03 EST" name="Test" finished-at="2026-12-23T20:54:14 EST" duration-ms="10444">
+      <class name="projectGrocery.TestLogin">
+        <test-method is-config="true" signature="intializeBrowser(java.lang.String)[pri:0, instance:projectGrocery.TestLogin@52c3cb31]" started-at="2026-12-23T20:54:03 EST" name="intializeBrowser" finished-at="2026-12-23T20:54:08 EST" duration-ms="4798" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[chrome]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- intializeBrowser -->
+        <test-method signature="verifyInvalidCredentials(java.lang.String,java.lang.String)[pri:3, instance:projectGrocery.TestLogin@52c3cb31]" started-at="2026-12-23T20:54:08 EST" name="verifyInvalidCredentials" description="The user is trying to login with invalid credentials" data-provider="LoginData" finished-at="2026-12-23T20:54:09 EST" duration-ms="775" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[user]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[userpassword]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyInvalidCredentials -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:projectGrocery.TestLogin@52c3cb31]" started-at="2026-12-23T20:54:09 EST" name="closeBrowser" finished-at="2026-12-23T20:54:09 EST" duration-ms="5" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyInvalidCredentials status=SUCCESS method=TestLogin.verifyInvalidCredentials(java.lang.String,java.lang.String)[pri:3, instance:projectGrocery.TestLogin@52c3cb31] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="intializeBrowser(java.lang.String)[pri:0, instance:projectGrocery.TestLogin@52c3cb31]" started-at="2026-12-23T20:54:09 EST" name="intializeBrowser" finished-at="2026-12-23T20:54:13 EST" duration-ms="4070" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[chrome]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- intializeBrowser -->
+        <test-method signature="verifyInvalidCredentials(java.lang.String,java.lang.String)[pri:3, instance:projectGrocery.TestLogin@52c3cb31]" started-at="2026-12-23T20:54:13 EST" name="verifyInvalidCredentials" description="The user is trying to login with invalid credentials" data-provider="LoginData" finished-at="2026-12-23T20:54:14 EST" duration-ms="622" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[username]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[password]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyInvalidCredentials -->
+        <test-method is-config="true" signature="closeBrowser(org.testng.ITestResult)[pri:0, instance:projectGrocery.TestLogin@52c3cb31]" started-at="2026-12-23T20:54:14 EST" name="closeBrowser" finished-at="2026-12-23T20:54:14 EST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=verifyInvalidCredentials status=SUCCESS method=TestLogin.verifyInvalidCredentials(java.lang.String,java.lang.String)[pri:3, instance:projectGrocery.TestLogin@52c3cb31] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- projectGrocery.TestLogin -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>
