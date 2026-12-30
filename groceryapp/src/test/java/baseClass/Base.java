@@ -14,6 +14,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Parameters;
 
+import constant.Constant;
 import utility.ScreenshotUtility;
 
 public class Base {
@@ -23,10 +24,12 @@ public class Base {
 	
 	@BeforeMethod(alwaysRun=true) 
 	@Parameters("browsers")
-	public void intializeBrowser(String browser)
+	public void intializeBrowser(String browser) throws IOException
 	{
 		p=new Properties();
-		s=new FileInputStream();
+		s=new FileInputStream(Constant.CONFIG_FILE);
+		p.load(s);
+		
 		if(browser.equalsIgnoreCase("Chrome"))
 		{
 			driver = new ChromeDriver();
@@ -38,8 +41,8 @@ public class Base {
 		else if(browser.equalsIgnoreCase("Edge"))
 		{
 			driver = new EdgeDriver();
-		}
-		driver.get("https://groceryapp.uniqassosiates.com/admin/login");
+		} 
+		driver.get(p.getProperty("url"));
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 	}

@@ -9,17 +9,36 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class WaitUtility { 
 	public static int EXPLICITWAIT=5;
-	public void waitUntilElementToBeClickable(WebDriver driver, WebElement element) {
+	public void waitUntilElementToBeClickable(WebDriver driver, WebElement element) 
+	{
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICITWAIT));
+		wait.until(ExpectedConditions.elementToBeClickable(element)); 
+	}
 
-		wait.until(ExpectedConditions.elementToBeClickable(element)); }
-
-	public void waitUntilAlertIsPresent(WebDriver driver, WebElement element) {
+	public void waitUntilAlertIsPresent(WebDriver driver, WebElement element) 
+	{
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICITWAIT));
+		wait.until(ExpectedConditions.alertIsPresent()); 
+	}
+	public void waitUntilAttributeContains(WebDriver driver, WebElement element) 
+	{
 
-		wait.until(ExpectedConditions.alertIsPresent()); }
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICITWAIT));
+		wait.until(ExpectedConditions.attributeContains(element, null, null)); 
+	}
+	public void waitUntilElementToBeSelected(WebDriver driver, WebElement element) 
+	{
 
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICITWAIT));
+		wait.until(ExpectedConditions.elementToBeSelected(element)); 
+	}
+	public void waitUntilUrlToBe(WebDriver driver, WebElement element) 
+	{
+
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICITWAIT));
+		wait.until(ExpectedConditions.urlToBe(null)); 
+	}
 
 }

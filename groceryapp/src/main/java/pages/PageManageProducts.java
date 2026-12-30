@@ -13,91 +13,103 @@ public class PageManageProducts {
 		this.driver=driver;
 		PageFactory.initElements(driver, this);
 	}
-	@FindBy(xpath="//p[text()='Manage Product']//ancestor::div[@class='small-box bg-info']//a")WebElement moreInfoLink;
-	public void clickMoreInfoLink()
-	{
-		moreInfoLink.click();
-	}
+	
 	@FindBy(xpath="//a[contains(text(),'New')]")WebElement newButton;
-	public void verifyNewButton()
+	public PageManageProducts verifyNewButton()
 	{
 		newButton.click();
+		return this;
 	}
 	@FindBy(xpath="//input[@id='title']")WebElement titleBox;
-	public void enterTitleBox()
+	public PageManageProducts enterTitleBox()
 	{
 		titleBox.sendKeys("Orange");
+		return this;
 	}
 	@FindBy(xpath="//input[@value='Veg']")WebElement radioButton;
-	public void clickRadioButton()
+	public PageManageProducts clickRadioButton()
 	{
 		radioButton.click();
+		return this;
 	}
 	@FindBy(xpath="//select[@id='cat_id']//descendant::option[@value='3']")WebElement dropDown;
-	public void clickDropDown()
+	public PageManageProducts clickDropDown()
 	{
 		dropDown.click();
+		return this;
 	}
 	@FindBy(xpath="//input[@id='tag']")WebElement tagValue;
-	public void enterTagValue()
+	public PageManageProducts enterTagValue()
 	{
 		tagValue.sendKeys("Fruit");
+		return this;
 		
 	}
 	@FindBy(xpath="//select[@id='sub_id']//child::option[@value='8']")WebElement subCat;
-	public void selectSubCat()
+	public PageManageProducts selectSubCat()
 	{
 		subCat.click();
+		return this;
 	}
 	@FindBy(xpath="//select[@id='grp_id']//descendant::option[@value='1']")WebElement dropDownGrp;
-	public void selectGrp()
+	public PageManageProducts selectGrp()
 	{
 		dropDownGrp.click();
+		return this;
 	}
 	@FindBy(xpath="//input[@id='purpose3']")WebElement priceType;
-	public void selectPriceType()
+	public PageManageProducts selectPriceType()
 	{
 		priceType.click();
+		return this;
 	}
 	@FindBy(xpath="//select[@id='s_minimum']//child::option[@value='4,sr']")WebElement minServes;
-	public void selectMinServes()
+	public PageManageProducts selectMinServes()
 	{
 		minServes.click();
+		return this;
 	}
 	@FindBy(xpath="//input[@id='s_max']")WebElement mxmQty;
-	public void enterMxmQty()
+	public PageManageProducts enterMxmQty()
 	{
 		mxmQty.sendKeys("10");
+		return this;
 	}
 	@FindBy(xpath="//input[@id='s_price']")WebElement servesPrice;
-	public void enterServesPrice()
+	public PageManageProducts enterServesPrice()
 	{
 		servesPrice.sendKeys("5");
+		return this;
 	}
 	@FindBy(xpath="//input[@id='s_mrp']")WebElement mrp;
-	public void enterMrp()
+	public PageManageProducts enterMrp()
 	{
 		mrp.sendKeys("3");
+		return this;
 	}
 	@FindBy(xpath="//input[@id='s_stock']")WebElement stockAvailable;
-	public void enterStockAvailable()
+	public PageManageProducts enterStockAvailable()
 	{
 		stockAvailable.sendKeys("50");
+		return this;
 	}
 	@FindBy(xpath="//input[@id='s_pp']")WebElement purchasePrice;
-	public void enterPurchasePrice()
+	public PageManageProducts enterPurchasePrice()
 	{
 		purchasePrice.sendKeys("9");
+		return this;
 	}
 	@FindBy(xpath="//input[@name='unlimits[]']")WebElement unlimitedStock;
-	public void uncheckUnlimitedStock()
+	public PageManageProducts uncheckUnlimitedStock()
 	{
 		unlimitedStock.click();
+		return this;
 	}
 	@FindBy(xpath="//button[@type='submit']")WebElement clickSave;
-	public void clickSaveButton()
+	public PageManageProducts clickSaveButton()
 	{
 		clickSave.click();
+		return this;
 	}
 	@FindBy(xpath="//div[@class='alert alert-success alert-dismissible' and @h5=contains(text(),'Product Created Successfully')]")WebElement productAdded;
 	public boolean verifyProductAdded()
@@ -105,29 +117,34 @@ public class PageManageProducts {
 		return productAdded.isDisplayed();
 	}
 	@FindBy(xpath="//a[contains(text(),' Search')]")WebElement searchButton;
-	public void clickSearchButton()
+	public PageManageProducts clickSearchButton()
 	{
 		searchButton.click();
+		return this;
 	}
 	@FindBy(xpath="//input[@name='un']")WebElement titleBar;
-	public void enterTitleBar()
+	public PageManageProducts enterTitleBar()
 	{
 		titleBar.sendKeys("Orange");
+		return this;
 	}
 	@FindBy(xpath="//select[@id='cat_id']//child::option[@value='3']")WebElement category;
-	public void selectCategory()
+	public PageManageProducts selectCategory()
 	{
 		category.click();
+		return this;
 	}
 	@FindBy(xpath="//select[@id='sb']//child::option[@value='8']")WebElement subCategory;
-	public void selectSubCategory()
+	public PageManageProducts selectSubCategory()
 	{
 		subCategory.click();
+		return this;
 	}
 	@FindBy(xpath="//button[@class='btn btn-danger btn-fix' and @type='submit']")WebElement searchFieldButton;
-	public void clickSearchFieldButton()
+	public PageManageProducts clickSearchFieldButton()
 	{
 		searchFieldButton.click();
+		return this;
 	}
 	@FindBy(xpath="//table[@class='table table-bordered table-hover table-sm']/tbody/tr[1]/td[2]")WebElement searchPage;
 	public String verifySearchPage()

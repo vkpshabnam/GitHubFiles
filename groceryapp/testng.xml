@@ -7,9 +7,9 @@
 	<parameter name="browsers" value="chrome"></parameter>
 	<test thread-count="5" name="Test">
 		<classes>
-			<class name="projectGrocery.TestLogin">
+			<class name="projectGrocery.TestManageDeliveryBoy">
 			<methods>
-					<include name="verifyInvalidCredentials"></include>
+					<include name="verifySearchUserMDB"></include>
 		<!--			<include name="verifyValidCredentials"></include>	
 					<exclude name="verifyInvalidUserName"></exclude>	
 			-->	</methods>	

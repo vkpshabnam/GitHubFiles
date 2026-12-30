@@ -6,23 +6,25 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import baseClass.Base;
+import pages.PageAdmin;
+import pages.PageHome;
 import pages.PageLogin;
 import pages.PageManageProducts;
 import utility.ExcelUtilities;
 
 
 public class TestManageProducts extends Base {
+	PageHome ph;
+	PageManageProducts pmp;
 	@Test
 	public void verifyAddUser() throws IOException
 	{
-		PageManageProducts pmp = new PageManageProducts(driver);
 		PageLogin pl=new PageLogin(driver);
 		String userNameVar = ExcelUtilities.readStringData(0,0,"SheetData");
 		String passwordVar = ExcelUtilities.readStringData(0,1,"SheetData");
-		pl.enterUserName(userNameVar);
-		pl.enterPassword(passwordVar);
-		pl.clickLoginButton();
-		pmp.clickMoreInfoLink();
+		pl.enterUserName(userNameVar).enterPassword(passwordVar);
+		ph=pl.clickLoginButton();
+		pmp=ph.clickMoreInfoProducts();
 		pmp.verifyNewButton();
 		pmp.enterTitleBox();
 		pmp.clickRadioButton();
@@ -45,14 +47,12 @@ public class TestManageProducts extends Base {
 	@Test
 	public void verifySearchUser() throws IOException
 	{
-		PageManageProducts pmp = new PageManageProducts(driver);
 		PageLogin pl=new PageLogin(driver);
 		String userNameVar = ExcelUtilities.readStringData(0,0,"SheetData");
 		String passwordVar = ExcelUtilities.readStringData(0,1,"SheetData");
-		pl.enterUserName(userNameVar);
-		pl.enterPassword(passwordVar);
-		pl.clickLoginButton();
-		pmp.clickMoreInfoLink();
+		pl.enterUserName(userNameVar).enterPassword(passwordVar);
+		ph=pl.clickLoginButton();
+		pmp=ph.clickMoreInfoProducts();
 		pmp.clickSearchButton();
 		pmp.enterTitleBar();
 		pmp.selectCategory();

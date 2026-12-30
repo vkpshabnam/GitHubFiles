@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="projectGrocery.TestManageProducts">
+      <class name="projectGrocery.TestManagePages">
         <methods>
-          <include name="verifyAddUser"/>
+          <include name="addPage"/>
           <include name="intializeBrowser"/>
           <include name="closeBrowser"/>
         </methods>
-      </class> <!-- projectGrocery.TestManageProducts -->
+      </class> <!-- projectGrocery.TestManagePages -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

@@ -9,21 +9,22 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import baseClass.Base;
+import constant.Constant;
+import pages.PageHome;
 import pages.PageLogin;
 import utility.ExcelUtilities;
 
 public class TestLogin extends Base {
-
+	PageHome hp;
 	@Test(priority = 1, description = "The user is trying to login with valid credentials")
 	public void verifyValidCredentials() throws IOException {
 		PageLogin pl = new PageLogin(driver);
 		String userNameVar = ExcelUtilities.readStringData(0, 0, "SheetData");
 		String passwordVar = ExcelUtilities.readStringData(0, 1, "SheetData");
-		pl.enterUserName(userNameVar);
-		pl.enterPassword(passwordVar);
-		pl.clickLoginButton();
+		pl.enterUserName(userNameVar).enterPassword(passwordVar);
+		hp=pl.clickLoginButton();
 		boolean dashboardValue = pl.verifyDashboardIsDisplayed();
-		Assert.assertTrue(dashboardValue, "Could not login with valid credentials");
+		Assert.assertTrue(dashboardValue, Constant.VALID_CRED_ERROR);
 
 	}
 
@@ -32,12 +33,10 @@ public class TestLogin extends Base {
 		PageLogin pl = new PageLogin(driver);
 		// String userNameVar = ExcelUtilities.readStringData(1,0,"SheetData");
 		// String passwordVar = ExcelUtilities.readStringData(1,1,"SheetData");
-		pl.enterUserName(userNameVar);
-		pl.enterPassword(passwordVar);
-		pl.clickLoginButton();
+		pl.enterUserName(userNameVar).enterPassword(passwordVar).clickLoginButton();
 		String actualResult = pl.verifyLogoIsDisplayed();
 		String expectedResult = "7rmart supermarket";
-		Assert.assertEquals(actualResult, expectedResult, "Could login with invalid credentials");
+		Assert.assertEquals(actualResult, expectedResult,Constant.INVALID_CRED_ERROR);
 
 	}
 
@@ -46,12 +45,10 @@ public class TestLogin extends Base {
 		PageLogin pl = new PageLogin(driver);
 		String userNameVar = ExcelUtilities.readStringData(2, 0, "SheetData");
 		String passwordVar = ExcelUtilities.readStringData(2, 1, "SheetData");
-		pl.enterUserName(userNameVar);
-		pl.enterPassword(passwordVar);
-		pl.clickLoginButton();
+		pl.enterUserName(userNameVar).enterPassword(passwordVar).clickLoginButton();
 		String actualResult = pl.verifyLogoIsDisplayed();
 		String expectedResult = "7rmart supermarket";
-		Assert.assertEquals(actualResult, expectedResult, "Could login with invalid Username");
+		Assert.assertEquals(actualResult, expectedResult, Constant.INVALID_USERNAME);
 
 	}
 
@@ -60,12 +57,10 @@ public class TestLogin extends Base {
 		PageLogin pl = new PageLogin(driver);
 		String userNameVar = ExcelUtilities.readStringData(3, 0, "SheetData");
 		String passwordVar = ExcelUtilities.readStringData(3, 1, "SheetData");
-		pl.enterUserName(userNameVar);
-		pl.enterPassword(passwordVar);
-		pl.clickLoginButton();
+		pl.enterUserName(userNameVar).enterPassword(passwordVar).clickLoginButton();
 		String actualResult = pl.verifyLogoIsDisplayed();
 		String expectedResult = "7rmart supermarket";
-		Assert.assertEquals(actualResult, expectedResult, "Could login with invalid password");
+		Assert.assertEquals(actualResult, expectedResult, Constant.INVALID_PASSWORD);
 
 	}
 
